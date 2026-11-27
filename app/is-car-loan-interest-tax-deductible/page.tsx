@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Checklist from "@/components/Checklist";
+import Checklist, { ExtraChecks } from "@/components/Checklist";
 import AdSlot from "@/components/AdSlot";
 import AffiliateCTA from "@/components/AffiliateCTA";
 import EmailCapture from "@/components/EmailCapture";
@@ -82,6 +82,13 @@ const sections = [
       "The law is strict. All 4 conditions must be true at the same time:",
     ],
     checklist: true,
+  },
+  {
+    id: "model-verdicts",
+    h: "Verdicts for 63 popular models",
+    body: [
+      "We checked the final-assembly verdict for 63 popular 2025 and 2026 models. A US-assembled example that clears the assembly rule is the Ford F-150; a model that fails it is the Mazda CX-5 (assembled in Japan); and a model where the answer depends on your exact vehicle is the Toyota RAV4 (built in the USA, Canada and Japan). Browse all 63 model verdicts on the models index, or check your own car with the free VIN checker.",
+    ],
   },
   {
     id: "how-much",
@@ -200,10 +207,22 @@ export default function GuidePage() {
             </p>
           )}
           {s.id === "four-rules" && (
-            <p className="mt-3">
-              <Link href="/vin-check" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800">
-                Check your VIN against the 4 rules →
-              </Link>
+            <>
+              <h3 className="mt-6 text-lg font-bold text-neutral-900">Plus 4 more checks</h3>
+              <div className="mt-4"><ExtraChecks /></div>
+              <p className="mt-3">
+                <Link href="/vin-check" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800">
+                  Check your VIN against the 4 rules →
+                </Link>
+              </p>
+            </>
+          )}
+          {s.id === "model-verdicts" && (
+            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+              <Link href="/models" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800">Browse all 63 model verdicts →</Link>
+              <Link href="/does-ford-f-150-2026-qualify" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800">2026 Ford F-150 verdict →</Link>
+              <Link href="/does-mazda-cx-5-2026-qualify" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800">2026 Mazda CX-5 verdict →</Link>
+              <Link href="/does-toyota-rav4-2026-qualify" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800">2026 Toyota RAV4 verdict →</Link>
             </p>
           )}
         </section>

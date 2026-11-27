@@ -173,7 +173,6 @@ export default function SelfEmployedPage() {
 
       <div className="mt-10">
         <Disclaimer />
-        <p className="mt-3 text-xs text-neutral-500">{DISCLAIMER}</p>
       </div>
 
       <BreadcrumbJsonLd items={[{ name: "Home", item: siteUrl }, { name: 'Car Loan Interest Deduction for the Self-Employed', item: PAGE_URL }]} />

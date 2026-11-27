@@ -12,12 +12,12 @@ import {
 } from "@/lib/vehicles";
 
 export const metadata: Metadata = {
-  title: `Does My Car Qualify? Browse 60+ Models`,
+  title: `Does My Car Qualify? Browse All 63 Models`,
   description:
     "Browse popular 2025 and 2026 cars, trucks, and SUVs and see whether each one meets the 4 rules for the $10,000 car loan interest tax deduction.",
   alternates: { canonical: `${siteUrl}/models` },
   openGraph: {
-    title: `Does My Car Qualify? Browse 60+ Models`,
+    title: `Does My Car Qualify? Browse All 63 Models`,
     description:
       "See whether popular 2025 and 2026 models meet the 4 rules for the car loan interest tax deduction.",
     url: `${siteUrl}/models`,
@@ -78,7 +78,7 @@ export default function ModelsPage() {
         {makes.map((make) => (
           <section key={make} aria-label={`${make} models`}>
             <h2 className="text-xl font-bold text-neutral-900">{make}</h2>
-            <p className="mt-1 text-sm text-neutral-600">{byMake.get(make)!.length} models for 2025 and 2026.</p>
+            <p className="mt-1 text-sm text-neutral-600">{byMake.get(make)!.length} {byMake.get(make)!.length === 1 ? "model" : "models"} for 2025 and 2026.</p>
             <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {byMake.get(make)!.map((v) => {
                 const badge = verdictBadge[v.assembly];
@@ -129,7 +129,6 @@ export default function ModelsPage() {
 
       <div className="mt-12">
         <Disclaimer />
-        <p className="mt-3 text-xs text-neutral-500">{DISCLAIMER}</p>
       </div>
 
       <section className="card mt-12 border-emerald-200 bg-emerald-50/50 p-6" aria-labelledby="models-cta-heading">
@@ -145,7 +144,7 @@ export default function ModelsPage() {
         <p className="mt-2 text-sm text-neutral-500">Free. No signup.</p>
       </section>
 
-      <BreadcrumbJsonLd items={[{ name: "Home", item: siteUrl }, { name: 'Does My Car Qualify? Browse 60+ Models', item: `${siteUrl}/models` }]} />
+      <BreadcrumbJsonLd items={[{ name: "Home", item: siteUrl }, { name: 'Does My Car Qualify? Browse All 63 Models', item: `${siteUrl}/models` }]} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -166,6 +165,18 @@ export default function ModelsPage() {
           url: `${siteUrl}/models`,
           description:
             "Pick your make below to see whether popular 2025 and 2026 models are finally assembled in the USA — the rule that decides most cases.",
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: vehicles.length * MODEL_YEARS.length,
+            itemListElement: vehicles.flatMap((v) =>
+              MODEL_YEARS.map((year, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: `${year} ${v.make} ${v.model}`,
+                url: `${siteUrl}${modelPagePath(v, year)}`,
+              })),
+            ),
+          },
         }}
       />
     </article>

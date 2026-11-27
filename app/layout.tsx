@@ -62,9 +62,10 @@ export default function RootLayout({
           data={{
             "@context": "https://schema.org",
             "@type": "Organization",
+            "@id": `${siteUrl}/#organization`,
             name: brand,
             url: siteUrl,
-            logo: `${siteUrl}/og-image.png`,
+            logo: `${siteUrl}/icon-512.png`,
             description: "Free tools to check whether your car loan interest qualifies for the US tax deduction.",
             knowsAbout: [
               "Car loan interest tax deduction",

@@ -176,7 +176,6 @@ export default function PrivacyPolicyPage() {
 
         <div className="pt-2">
           <Disclaimer compact />
-          <p className="mt-3 text-xs text-neutral-500">{DISCLAIMER}</p>
         </div>
       </div>
 

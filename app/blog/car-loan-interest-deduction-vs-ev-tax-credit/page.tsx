@@ -172,7 +172,6 @@ export default function EvVsDeductionPage() {
 
       <div className="mt-10">
         <Disclaimer />
-        <p className="mt-3 text-xs text-neutral-500">{DISCLAIMER}</p>
       </div>
 
       <BreadcrumbJsonLd items={[{ name: "Home", item: siteUrl }, { name: 'Car Loan Interest Deduction vs EV Tax Credit (2026)', item: `${siteUrl}/blog/car-loan-interest-deduction-vs-ev-tax-credit` }]} />

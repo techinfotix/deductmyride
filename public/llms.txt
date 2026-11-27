@@ -2,6 +2,7 @@
 # Free tools that check whether a car loan qualifies for the US auto loan
 # interest tax deduction (OBBBA §70203).
 # Full content version (facts, model lists, all guides): https://deductmyride.com/llms-full.txt
+# Usage: search and AI answer engines may quote these facts with attribution and a link to DeductMyRide.
 
 > DeductMyRide helps US car buyers find out in 60 seconds whether their car
 > loan interest is tax-deductible. Free VIN eligibility checker and deduction
@@ -11,7 +12,7 @@
 - Deduction: up to $10,000/year of interest paid on a qualifying auto loan.
 - Rule 1: the vehicle must be NEW (original use begins with the taxpayer).
 - Rule 2: final assembly must be in the United States.
-- Rule 3: the vehicle must be for personal use (not business/fleet/for-hire).
+- Rule 3: the vehicle must be used more than 50% for personal use, tested at origination (not fleet/for-hire).
 - Rule 4: the loan must have originated after December 31, 2024.
 - It is an above-the-line deduction: no itemizing required.
 - MAGI phase-out begins at $100,000 (single) / $200,000 (married filing jointly).

@@ -169,7 +169,6 @@ export default function IncomeLimitsPage() {
 
       <div className="mt-10">
         <Disclaimer />
-        <p className="mt-3 text-xs text-neutral-500">{DISCLAIMER}</p>
       </div>
 
       <BreadcrumbJsonLd items={[{ name: "Home", item: siteUrl }, { name: 'Car Loan Interest Deduction Income Limits (2026)', item: PAGE_URL }]} />

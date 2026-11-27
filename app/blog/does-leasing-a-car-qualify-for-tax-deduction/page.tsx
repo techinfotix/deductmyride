@@ -150,7 +150,6 @@ export default function LeasingPage() {
 
       <div className="mt-10">
         <Disclaimer />
-        <p className="mt-3 text-xs text-neutral-500">{DISCLAIMER}</p>
       </div>
 
       <BreadcrumbJsonLd items={[{ name: "Home", item: siteUrl }, { name: 'Does Leasing a Car Qualify for the Tax Deduction?', item: PAGE_URL }]} />

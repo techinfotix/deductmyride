@@ -183,7 +183,6 @@ export default function ObbbaDeductionsPage() {
 
       <div className="mt-10">
         <Disclaimer />
-        <p className="mt-3 text-xs text-neutral-500">{DISCLAIMER}</p>
       </div>
 
       <BreadcrumbJsonLd items={[{ name: "Home", item: siteUrl }, { name: 'The 4 New OBBBA Tax Deductions for 2026', item: `${siteUrl}/blog/obbba-new-tax-deductions-2026` }]} />

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import HeroVinForm from "@/components/HeroVinForm";
-import Checklist from "@/components/Checklist";
+import Checklist, { ExtraChecks } from "@/components/Checklist";
 import AdSlot from "@/components/AdSlot";
 import AffiliateCTA from "@/components/AffiliateCTA";
 import EmailCapture from "@/components/EmailCapture";
@@ -29,7 +29,7 @@ const POPULAR_MODELS: Array<[string, string]> = [
 ];
 
 export const metadata: Metadata = {
-  title: "Car Loan Interest Tax Deduction Checker",
+  title: { absolute: "Car Loan Interest Tax Deduction Checker 2026 | DeductMyRide" },
   description: "Are car loans tax deductible? Yes — you can deduct up to $10,000/year in car loan interest if your car is new and US-assembled. Check your VIN in 60 seconds.",
   alternates: { canonical: siteUrl },
   openGraph: {
@@ -116,7 +116,7 @@ export default function Home() {
             Latest IRS update
           </h2>
           <p className="mt-2 leading-relaxed text-neutral-800">
-            First filing season, by the numbers: 1.4 million filers claimed the car-loan-interest deduction on their 2025 returns, claiming $2.6 billion in total — about $1,857 on average. 62% earned under $100,000. Final regulations (T.D. 10054) took effect 9 Nov 2026; the deduction covers tax years 2025–2028. Sources: IRS / House Ways and Means, reported 9 Nov 2026.
+            First filing season, by the numbers: 1.4 million filers claimed the car-loan-interest deduction on their 2025 returns, claiming $2.6 billion in total — about $1,857 on average. (The $2.6 billion is the total deduction claimed, not tax saved.) Final regulations (T.D. 10054) took effect 9 Nov 2026; the deduction covers tax years 2025–2028. Sources: IRS Newsroom release IR-2026-66 (May 2026) and House Ways and Means reporting on the first filing season.
           </p>
           <h3 className="mt-6 text-lg font-bold text-neutral-900">
             IRS guidance due by 30 November — what it means for your deduction
@@ -142,6 +142,58 @@ export default function Home() {
           </p>
           <div className="mt-6">
             <Checklist />
+          </div>
+          <h3 className="mt-8 text-xl font-bold text-neutral-900">
+            Plus 4 more checks that catch people out
+          </h3>
+          <p className="mt-2 text-neutral-600">
+            Passing the 4 rules is not the whole test. Your loan and your income must also clear these:
+          </p>
+          <div className="mt-6">
+            <ExtraChecks />
+          </div>
+          <p className="mt-4 text-xs text-neutral-500">Last updated: 27 November 2026</p>
+        </section>
+
+        {/* PHASE-OUT + QUALIFYING TABLES */}
+        <section className="mt-12" aria-labelledby="tables-heading">
+          <h2 id="tables-heading" className="text-2xl font-bold text-neutral-900">
+            The income phase-out, and who actually qualifies
+          </h2>
+          <div className="card mt-6 overflow-x-auto p-6">
+            <table className="w-full text-left text-sm">
+              <caption className="pb-3 text-left font-semibold text-neutral-900">MAGI phase-out for the $10,000 cap</caption>
+              <thead>
+                <tr className="border-b border-neutral-200 text-neutral-500">
+                  <th className="py-2 pr-4">Filing status</th>
+                  <th className="py-2 pr-4">Full deduction up to</th>
+                  <th className="py-2 pr-4">Reduction</th>
+                  <th className="py-2">Gone at</th>
+                </tr>
+              </thead>
+              <tbody className="text-neutral-700">
+                <tr className="border-b border-neutral-100"><td className="py-2 pr-4">Single / head of household</td><td className="py-2 pr-4">$100,000 MAGI</td><td className="py-2 pr-4">−$200 per $1,000 over</td><td className="py-2">$150,000</td></tr>
+                <tr><td className="py-2 pr-4">Married filing jointly</td><td className="py-2 pr-4">$200,000 MAGI</td><td className="py-2 pr-4">−$200 per $1,000 over</td><td className="py-2">$250,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="card mt-6 overflow-x-auto p-6">
+            <table className="w-full text-left text-sm">
+              <caption className="pb-3 text-left font-semibold text-neutral-900">Qualifying vs not — examples</caption>
+              <thead>
+                <tr className="border-b border-neutral-200 text-neutral-500">
+                  <th className="py-2 pr-4">Situation</th>
+                  <th className="py-2">Qualifies?</th>
+                </tr>
+              </thead>
+              <tbody className="text-neutral-700">
+                <tr className="border-b border-neutral-100"><td className="py-2 pr-4">New Ford F-150 (US-assembled), personal use, first-lien loan from 2025</td><td className="py-2 font-semibold text-emerald-700">Yes</td></tr>
+                <tr className="border-b border-neutral-100"><td className="py-2 pr-4">New Mazda CX-5 (assembled in Japan)</td><td className="py-2 font-semibold text-red-700">No — assembly rule fails</td></tr>
+                <tr className="border-b border-neutral-100"><td className="py-2 pr-4">Used or certified pre-owned car, US-assembled</td><td className="py-2 font-semibold text-red-700">No — must be new</td></tr>
+                <tr className="border-b border-neutral-100"><td className="py-2 pr-4">Leased vehicle</td><td className="py-2 font-semibold text-red-700">No — you are not the owner</td></tr>
+                <tr><td className="py-2 pr-4">New Toyota RAV4 (built in USA, Canada and Japan)</td><td className="py-2 font-semibold text-amber-700">Depends — check your VIN</td></tr>
+              </tbody>
+            </table>
           </div>
         </section>
 
@@ -179,18 +231,18 @@ export default function Home() {
         <section className="mt-12" aria-labelledby="how-heading">
           <h2 id="how-heading" className="text-2xl font-bold text-neutral-900">How it works</h2>
           <p className="mt-2 text-neutral-600">Three steps take about 60 seconds, and everything is free.</p>
-          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {[
               ["1. Enter your VIN", "VIN decoding with the official NHTSA database — free, no signup."],
               ["2. Check the 4 rules", "See exactly which rules your vehicle passes or fails, with the law cited."],
               ["3. Estimate your savings", "Run the calculator to see your deduction and real tax savings."],
             ].map(([t, d]) => (
-              <li key={t} className="card p-5">
+              <div key={t} className="card p-5">
                 <p className="font-semibold text-neutral-900">{t}</p>
                 <p className="mt-2 text-sm text-neutral-600">{d}</p>
-              </li>
+              </div>
             ))}
-          </ol>
+          </div>
         </section>
 
         <AdSlot slot="homepage-mid" label="In-article responsive ad" />
@@ -220,7 +272,7 @@ export default function Home() {
             })}
           </ul>
           <Link href="/models" className="mt-4 inline-block text-sm font-semibold text-emerald-700 hover:text-emerald-800">
-            Browse all 60+ models →
+            Browse all 63 models →
           </Link>
         </section>
 
@@ -276,15 +328,11 @@ export default function Home() {
         data={{
           "@context": "https://schema.org",
           "@type": "WebSite",
+          "@id": `${siteUrl}/#website`,
           name: brand,
           url: siteUrl,
           description: "Free tools to check whether your car loan interest qualifies for the US tax deduction.",
-          publisher: {
-            "@type": "Organization",
-            name: brand,
-            url: siteUrl,
-            logo: `${siteUrl}/og-image.png`,
-          },
+          publisher: { "@id": `${siteUrl}/#organization` },
           inLanguage: "en-US",
         }}
       />

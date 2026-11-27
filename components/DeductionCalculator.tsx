@@ -154,8 +154,7 @@ export default function DeductionCalculator() {
       <div className="card mt-6 border-emerald-200 bg-emerald-50 p-5">
         <p className="font-semibold text-emerald-900">Key insight: a deduction is not a refund</p>
         <p className="mt-1 text-sm text-emerald-800">
-          A {formatUSD(result?.effectiveDeduction ?? 0)} deduction at a {rate}% marginal rate saves you{" "}
-          {formatUSD(result?.taxSaved ?? 0)} in tax — not {formatUSD(result?.effectiveDeduction ?? 0)}.
+          A $10,000 deduction at a 22% marginal rate saves you $2,200 in tax — not $10,000.
           The deduction lowers your taxable income; your bracket decides the savings.
         </p>
       </div>

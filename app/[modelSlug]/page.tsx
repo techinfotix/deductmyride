@@ -113,7 +113,7 @@ export default async function ModelPage({
     },
     {
       label: "Personal use",
-      detail: "Must be for personal use — not business, fleet, or for-hire.",
+      detail: "Must be used more than 50% for personal use, tested when the loan originates — fleet and for-hire vehicles do not qualify.",
       state: "todo",
     },
     {
@@ -135,7 +135,12 @@ export default async function ModelPage({
     },
     {
       q: `How much could I deduct with a ${yearNum} ${v.make} ${v.model}?`,
-      a: `Up to $10,000 per year of interest paid. As an example, a $45,000 loan at 7% APR over 6 years generates about ${formatUSD(example.yearOneInterest)} of interest in year one — deductible in full, saving about ${formatUSD(example.taxSaved)} at a 22% marginal rate.`,
+      a:
+        v.assembly === "USA"
+          ? `Up to $10,000 per year of interest paid. As an example, a $45,000 loan at 7% APR over 6 years generates about ${formatUSD(example.yearOneInterest)} of interest in year one — deductible in full, saving about ${formatUSD(example.taxSaved)} at a 22% marginal rate.`
+          : v.assembly === "Mixed"
+            ? `Only if your specific vehicle was finally assembled in the USA. If your VIN shows US assembly, the example math applies: a $45,000 loan at 7% APR over 6 years generates about ${formatUSD(example.yearOneInterest)} of interest in year one — deductible in full, saving about ${formatUSD(example.taxSaved)} at a 22% marginal rate. If your VIN shows assembly outside the USA, the deduction is $0.`
+            : `$0. The ${v.make} ${v.model} does not qualify, so none of its loan interest is deductible under this law — the example savings figures on this page do not apply to this vehicle.`,
     },
     {
       q: `Does a used ${yearNum} ${v.make} ${v.model} qualify?`,
@@ -158,6 +163,9 @@ export default async function ModelPage({
       <h1 className="mt-4 text-3xl font-bold leading-tight text-neutral-900 sm:text-4xl">
         Does a {yearNum} {v.make} {v.model} qualify for the car loan interest deduction?
       </h1>
+      <p className="mt-2 text-xs text-neutral-500">
+        Last updated: 27 November 2026 · Verdict based on final-assembly data for the {yearNum} model year.
+      </p>
 
       {/* IN SHORT — AEO direct-answer block */}
       <section aria-label="Summary" className="card mt-6 border-emerald-200 bg-emerald-50/50 p-6">
@@ -194,23 +202,52 @@ export default async function ModelPage({
 
       <section className="card mt-8 p-6" aria-labelledby="worth-h">
         <h2 id="worth-h" className="text-xl font-bold text-neutral-900">What could it be worth?</h2>
-        <p className="mt-2 text-sm text-neutral-600">
-          Example: $45,000 loan at 7% APR over 6 years.
-        </p>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-lg bg-neutral-50 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Year-1 interest</p>
-            <p className="mt-1 text-2xl font-bold text-neutral-900">{formatUSD(example.yearOneInterest)}</p>
-          </div>
-          <div className="rounded-lg bg-neutral-50 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Deduction</p>
-            <p className="mt-1 text-2xl font-bold text-emerald-700">{formatUSD(example.cappedDeduction)}</p>
-          </div>
-          <div className="rounded-lg bg-neutral-50 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Tax saved (22%)</p>
-            <p className="mt-1 text-2xl font-bold text-neutral-900">{formatUSD(example.taxSaved)}</p>
-          </div>
-        </div>
+        {v.assembly === "Non-USA" ? (
+          <>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+              <strong className="text-neutral-900">Deduction: $0.</strong> The {yearNum} {v.make} {v.model} does
+              not qualify — it is not finally assembled in the United States — so none of its loan interest is
+              deductible, whatever the loan looks like. The example below shows the math for a qualifying vehicle
+              only, so you can see what the deduction is worth on a car that does pass.
+            </p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-lg bg-neutral-50 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Deduction for this vehicle</p>
+                <p className="mt-1 text-2xl font-bold text-red-700">{formatUSD(0)}</p>
+              </div>
+              <div className="rounded-lg bg-neutral-50 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Tax saved for this vehicle</p>
+                <p className="mt-1 text-2xl font-bold text-neutral-900">{formatUSD(0)}</p>
+              </div>
+              <div className="rounded-lg bg-neutral-50 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Example year-1 interest (qualifying vehicle)</p>
+                <p className="mt-1 text-2xl font-bold text-neutral-900">{formatUSD(example.yearOneInterest)}</p>
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="mt-2 text-sm text-neutral-600">
+              Example: $45,000 loan at 7% APR over 6 years.
+              {v.assembly === "Mixed" &&
+                " These figures apply only if your specific vehicle's VIN shows final assembly in the USA — if it does not, the deduction is $0."}
+            </p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-lg bg-neutral-50 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Year-1 interest</p>
+                <p className="mt-1 text-2xl font-bold text-neutral-900">{formatUSD(example.yearOneInterest)}</p>
+              </div>
+              <div className="rounded-lg bg-neutral-50 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Deduction</p>
+                <p className="mt-1 text-2xl font-bold text-emerald-700">{formatUSD(example.cappedDeduction)}</p>
+              </div>
+              <div className="rounded-lg bg-neutral-50 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Tax saved (22%)</p>
+                <p className="mt-1 text-2xl font-bold text-neutral-900">{formatUSD(example.taxSaved)}</p>
+              </div>
+            </div>
+          </>
+        )}
         <Link href="/calculator" className="mt-4 inline-block text-sm font-semibold text-emerald-700 hover:text-emerald-800">
           Calculate with your own numbers →
         </Link>
@@ -247,6 +284,25 @@ export default async function ModelPage({
         </div>
       </section>
 
+      <section className="mt-10" aria-labelledby="about-model-h">
+        <h2 id="about-model-h" className="text-xl font-bold text-neutral-900">
+          About the {yearNum} {v.make} {v.model} and this deduction
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+          {v.plantNote} That single fact drives the verdict on this page:{" "}
+          {v.assembly === "USA"
+            ? `because final assembly is in the United States, a new ${yearNum} ${v.model} bought for personal use with a qualifying first-lien loan from after 31 December 2024 can qualify.`
+            : v.assembly === "Mixed"
+              ? `because ${v.model} production is split across countries, two otherwise identical ${yearNum} ${v.model} vehicles can get opposite verdicts — the plant country in your VIN is the only reliable answer.`
+              : `because final assembly is outside the United States, a ${yearNum} ${v.model} cannot qualify, even if it is new, bought for personal use, and financed after 31 December 2024.`}{" "}
+          Assembly can also change between model years, so check the{" "}
+          <Link href={modelPagePath(v, yearNum === 2025 ? 2026 : 2025)} className="font-semibold text-emerald-700 hover:text-emerald-800">
+            {yearNum === 2025 ? 2026 : 2025} {v.make} {v.model} verdict
+          </Link>{" "}
+          if your vehicle is the other model year — or decode your VIN for the answer for your exact car.
+        </p>
+      </section>
+
       <section className="mt-10" aria-label="Other popular models">
         <h2 className="text-xl font-bold text-neutral-900">Check other popular models</h2>
         <p className="mt-2 text-sm text-neutral-600">12 more models below — 63 in total.</p>
@@ -272,6 +328,35 @@ export default async function ModelPage({
       </div>
 
       <BreadcrumbJsonLd items={[{ name: "Home", item: siteUrl }, { name: "Models", item: `${siteUrl}/models` }, { name: `${yearNum} ${v.make} ${v.model}`, item: `${siteUrl}/${modelSlug}` }]} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": `${siteUrl}/${modelSlug}`,
+          url: `${siteUrl}/${modelSlug}`,
+          name: `Does a ${yearNum} ${v.make} ${v.model} qualify for the car loan interest deduction?`,
+          mainEntity: {
+            "@type": "Vehicle",
+            name: `${yearNum} ${v.make} ${v.model}`,
+            brand: { "@type": "Brand", name: v.make },
+            manufacturer: { "@type": "Organization", name: v.make },
+            model: v.model,
+            vehicleModelDate: `${yearNum}`,
+            additionalProperty: [
+              {
+                "@type": "PropertyValue",
+                name: "Final assembly",
+                value: v.plantNote,
+              },
+              {
+                "@type": "PropertyValue",
+                name: "Car loan interest deduction verdict",
+                value: verdict.title,
+              },
+            ],
+          },
+        }}
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",

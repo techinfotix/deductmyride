@@ -63,7 +63,7 @@ const sections = [
   {
     h: "4. This deduction is already big",
     body: [
-      "The guidance fight is happening because the deduction is no small niche. In its first filing season, 1.4 million filers claimed it on their 2025 returns — $2.6 billion in total claimed, about $1,857 on average. And 62% of those filers earned under $100,000, which is exactly the borrower base credit unions serve. (The $2.6 billion is the total deduction claimed, not tax saved.)",
+      "The guidance fight is happening because the deduction is no small niche. In its first filing season, 1.4 million filers claimed it on their 2025 returns — $2.6 billion in total claimed, about $1,857 on average. (The $2.6 billion is the total deduction claimed, not tax saved.)",
     ],
   },
   {
@@ -168,7 +168,8 @@ export default function IrsGuidancePage() {
           description: metadata.description,
           url: `${siteUrl}/blog/irs-guidance-car-loan-interest-deduction`,
           image: `${siteUrl}/og-image.png`,
-          author: { "@type": "Organization", name: brand },
+          author: { "@type": "Organization", name: brand, url: siteUrl },
+          publisher: { "@type": "Organization", name: brand, url: siteUrl, logo: { "@type": "ImageObject", url: `${siteUrl}/icon-512.png` } },
           datePublished: "2026-11-27",
           dateModified: "2026-11-27",
           mainEntityOfPage: `${siteUrl}/blog/irs-guidance-car-loan-interest-deduction`,
@@ -189,7 +190,6 @@ export default function IrsGuidancePage() {
       <div className="mt-8">
         <Disclaimer />
       </div>
-      <p className="mt-4 text-xs text-neutral-500">{DISCLAIMER}</p>
     </article>
   );
 }

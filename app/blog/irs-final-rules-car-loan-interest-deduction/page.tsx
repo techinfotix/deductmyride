@@ -60,7 +60,7 @@ const sections = [
   {
     h: "4. Negative equity rolled into the loan doesn't count",
     body: [
-      "About 30% of new-car purchases in 2026 involved negative equity from a trade-in. The final rules say debt tied to that rolled-over balance is not treated as debt incurred to buy the new vehicle — so interest on that portion is not deductible. Only the portion financing the new car itself qualifies.",
+      "A large share of new-car purchases in 2026 — roughly a quarter to a third, per Edmunds quarterly trade-in data — involved negative equity from a trade-in. The final rules say debt tied to that rolled-over balance is not treated as debt incurred to buy the new vehicle — so interest on that portion is not deductible. Only the portion financing the new car itself qualifies.",
     ],
   },
   {
@@ -175,7 +175,8 @@ export default function FinalRulesPage() {
           description: metadata.description,
           url: `${siteUrl}/blog/irs-final-rules-car-loan-interest-deduction`,
           image: `${siteUrl}/og-image.png`,
-          author: { "@type": "Organization", name: brand },
+          author: { "@type": "Organization", name: brand, url: siteUrl },
+          publisher: { "@type": "Organization", name: brand, url: siteUrl, logo: { "@type": "ImageObject", url: `${siteUrl}/icon-512.png` } },
           datePublished: "2026-10-18",
           dateModified: "2026-10-26",
           mainEntityOfPage: `${siteUrl}/blog/irs-final-rules-car-loan-interest-deduction`,
@@ -196,7 +197,6 @@ export default function FinalRulesPage() {
       <div className="mt-8">
         <Disclaimer />
       </div>
-      <p className="mt-4 text-xs text-neutral-500">{DISCLAIMER}</p>
     </article>
   );
 }

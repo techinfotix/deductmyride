@@ -146,7 +146,7 @@ export default function WhichCarsQualifyPage() {
           >
             model directory
           </Link>{" "}
-          (60+ models, 2025 &amp; 2026), or skip the lists entirely: the{" "}
+          (63 models, 2025 &amp; 2026), or skip the lists entirely: the{" "}
           <Link
             href="/vin-check"
             className="font-semibold text-emerald-700 hover:text-emerald-800"
@@ -181,7 +181,6 @@ export default function WhichCarsQualifyPage() {
 
       <div className="mt-10">
         <Disclaimer />
-        <p className="mt-3 text-xs text-neutral-500">{DISCLAIMER}</p>
       </div>
 
       <BreadcrumbJsonLd items={[{ name: "Home", item: siteUrl }, { name: 'Which Cars Qualify for the Car Loan Interest Deduction?', item: PAGE_URL }]} />

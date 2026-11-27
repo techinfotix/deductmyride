@@ -116,6 +116,12 @@ export default function CalculatorPage() {
           applicationCategory: "FinanceApplication",
           operatingSystem: "Web",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          featureList: [
+            "Yearly deduction estimate capped at the $10,000 legal limit",
+            "MAGI phase-out applied automatically",
+            "Actual tax savings at your marginal rate",
+            "Free, no signup, nothing stored",
+          ],
           description:
             "Enter your loan details to estimate your yearly deduction (capped at $10,000 by law) and — more importantly — your actual tax savings.",
         }}

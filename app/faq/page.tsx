@@ -65,7 +65,7 @@ const faqs = [
   },
   {
     q: "What are the 4 rules to qualify?",
-    a: "1) The vehicle must be NEW (original use begins with you). 2) Final assembly must be in the USA. 3) It must be for personal use, not business or fleet. 4) The loan must have originated after December 31, 2024.",
+    a: "1) The vehicle must be NEW (original use begins with you). 2) Final assembly must be in the USA. 3) It must be used more than 50% for personal use (tested at origination), not fleet or for-hire. 4) The loan must have originated after December 31, 2024.",
   },
   {
     q: "Does a used car qualify?",

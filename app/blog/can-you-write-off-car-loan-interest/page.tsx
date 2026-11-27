@@ -182,7 +182,6 @@ export default function WriteOffPage() {
 
       <div className="mt-10">
         <Disclaimer />
-        <p className="mt-3 text-xs text-neutral-500">{DISCLAIMER}</p>
       </div>
 
       <BreadcrumbJsonLd items={[{ name: "Home", item: siteUrl }, { name: 'Can You Write Off Car Loan Interest? (2026 Rules)', item: `${siteUrl}/blog/can-you-write-off-car-loan-interest` }]} />

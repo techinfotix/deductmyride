@@ -127,6 +127,12 @@ export default async function VinCheckPage({
           applicationCategory: "FinanceApplication",
           operatingSystem: "Web",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          featureList: [
+            "Free VIN decoding with the official NHTSA database",
+            "Final-assembly country verdict for your exact vehicle",
+            "All 4 deduction rules checked with the law cited",
+            "No signup, VIN not stored",
+          ],
           description:
             "We decode it with the official NHTSA database to find your vehicle's final assembly country, then check it against the 4 rules of the car loan interest deduction (OBBBA §70203).",
         }}

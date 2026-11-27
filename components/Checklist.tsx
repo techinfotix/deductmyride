@@ -18,7 +18,7 @@ export const FOUR_RULES: { label: string; detail: string }[] = [
   },
   {
     label: "Personal use",
-    detail: "The vehicle must be for personal use — not business, fleet, or for-hire use.",
+    detail: "The vehicle must be used more than 50% for personal use, tested when the loan originates — fleet and for-hire vehicles do not qualify. A business-use portion is treated separately.",
   },
   {
     label: `Loan originated after ${LOAN_CUTOFF_DATE}`,
@@ -44,16 +44,16 @@ const badgeText: Record<RuleState["state"], string> = {
   pass: "✓ Pass",
   fail: "✗ Fail",
   unknown: "? Check",
-  todo: "1–4",
+  todo: "To check",
 };
 
 export default function Checklist({ rules }: { rules?: RuleState[] }) {
   const items: RuleState[] =
     rules ?? FOUR_RULES.map((r) => ({ ...r, state: "todo" as const }));
   return (
-    <ol className="grid gap-4 sm:grid-cols-2">
+    <div className="grid gap-4 sm:grid-cols-2">
       {items.map((rule, i) => (
-        <li
+        <div
           key={rule.label}
           className={`rounded-lg border p-4 ${stateStyles[rule.state]}`}
         >
@@ -69,10 +69,49 @@ export default function Checklist({ rules }: { rules?: RuleState[] }) {
             </span>
           </div>
           <p className="mt-2 text-sm text-neutral-600">{rule.detail}</p>
-        </li>
+        </div>
       ))}
-    </ol>
+    </div>
   );
 }
 
 export { MIN_MODEL_YEAR };
+
+/** The checks beyond the 4 vehicle/loan rules that still catch people out:
+ *  first lien, the 14,000-lb weight limit, the MAGI income phase-out, and
+ *  the mandatory VIN on the return (Schedule 1-A, Part IV). */
+export const EXTRA_CHECKS: { label: string; detail: string }[] = [
+  {
+    label: "First lien on the vehicle",
+    detail:
+      "The loan must be secured by a first lien on the vehicle. Unsecured personal loans and home-equity borrowing used to buy a car do not qualify.",
+  },
+  {
+    label: "Weight limit: under 14,000 lbs",
+    detail:
+      "The vehicle must have a gross vehicle weight rating under 14,000 pounds. Cars, minivans, vans, SUVs and pickup trucks are the eligible types.",
+  },
+  {
+    label: "Income limit (MAGI phase-out)",
+    detail:
+      "The $10,000 cap drops by $200 for every $1,000 of modified adjusted gross income over $100,000 single / $200,000 joint, and disappears at $150,000 / $250,000.",
+  },
+  {
+    label: "VIN required on your return",
+    detail:
+      "You must enter the vehicle's 17-character VIN on Schedule 1-A, Part IV. No VIN on the return, no deduction.",
+  },
+];
+
+export function ExtraChecks() {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2">
+      {EXTRA_CHECKS.map((c) => (
+        <div key={c.label} className="rounded-lg border border-neutral-200 bg-white p-4">
+          <p className="font-semibold text-neutral-900">{c.label}</p>
+          <p className="mt-2 text-sm text-neutral-600">{c.detail}</p>
+        </div>
+      ))}
+    </div>
+  );
+}

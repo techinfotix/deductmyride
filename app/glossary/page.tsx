@@ -148,7 +148,6 @@ export default function GlossaryPage() {
 
       <div className="mt-12">
         <Disclaimer />
-        <p className="mt-3 text-xs text-neutral-500">{DISCLAIMER}</p>
       </div>
 
       <BreadcrumbJsonLd items={[{ name: "Home", item: siteUrl }, { name: 'Car Loan Tax Glossary: OBBBA, Schedule 1-A, MAGI', item: `${siteUrl}/glossary` }]} />
