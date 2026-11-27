@@ -110,6 +110,28 @@ export default function Home() {
           </p>
         </section>
 
+        {/* IRS UPDATE — first-season numbers + guidance watch (approved 2026-11-27) */}
+        <section className="card mt-12 p-6" aria-labelledby="irs-update-heading">
+          <h2 id="irs-update-heading" className="text-2xl font-bold text-neutral-900">
+            Latest IRS update
+          </h2>
+          <p className="mt-2 leading-relaxed text-neutral-800">
+            First filing season, by the numbers: 1.4 million filers claimed the car-loan-interest deduction on their 2025 returns, claiming $2.6 billion in total — about $1,857 on average. 62% earned under $100,000. Final regulations (T.D. 10054) took effect 9 Nov 2026; the deduction covers tax years 2025–2028. Sources: IRS / House Ways and Means, reported 9 Nov 2026.
+          </p>
+          <h3 className="mt-6 text-lg font-bold text-neutral-900">
+            IRS guidance due by 30 November — what it means for your deduction
+          </h3>
+          <p className="mt-2 leading-relaxed text-neutral-800">
+            America&apos;s Credit Unions has asked the IRS to clear up 10 open questions about the new car-loan interest deduction — and asked for answers by the end of November 2026. The answers decide exactly what your lender must report.
+          </p>
+          <p className="mt-2 leading-relaxed text-neutral-800">
+            What stays the same either way: you may deduct up to $10,000 a year in qualified car-loan interest (tax years 2025–2028, final rules T.D. 10054). Your lender must send you a Form 1098-VLI statement by 31 January 2027 if it received $600 or more in interest on your qualifying loan. Keep that statement — it is what you claim from.
+          </p>
+          <p className="mt-2 leading-relaxed text-neutral-800">
+            In 2025, 1.4 million filers claimed $2.6 billion in total (about $1,857 on average). We will update this page the moment the IRS replies.
+          </p>
+        </section>
+
         {/* 4 RULES */}
         <section className="mt-12" aria-labelledby="rules-heading">
           <h2 id="rules-heading" className="text-2xl font-bold text-neutral-900">
