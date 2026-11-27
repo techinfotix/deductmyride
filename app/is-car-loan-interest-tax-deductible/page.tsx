@@ -228,6 +228,53 @@ export default function GuidePage() {
         </section>
       ))}
 
+      <section className="mt-10" aria-labelledby="guide-tables-heading">
+        <h2 id="guide-tables-heading" className="text-2xl font-bold text-neutral-900">
+          The income phase-out, and who actually qualifies
+        </h2>
+        <div className="card mt-6 overflow-x-auto p-6">
+          <table className="w-full text-left text-sm">
+            <caption className="pb-3 text-left font-semibold text-neutral-900">MAGI phase-out for the $10,000 cap</caption>
+            <thead>
+              <tr className="border-b border-neutral-200 text-neutral-500">
+                <th className="py-2 pr-4">Filing status</th>
+                <th className="py-2 pr-4">Full deduction up to</th>
+                <th className="py-2 pr-4">Reduction</th>
+                <th className="py-2">Gone at</th>
+              </tr>
+            </thead>
+            <tbody className="text-neutral-700">
+              <tr className="border-b border-neutral-100"><td className="py-2 pr-4">Single / head of household</td><td className="py-2 pr-4">$100,000 MAGI</td><td className="py-2 pr-4">−$200 per $1,000 over</td><td className="py-2">$150,000</td></tr>
+              <tr><td className="py-2 pr-4">Married filing jointly</td><td className="py-2 pr-4">$200,000 MAGI</td><td className="py-2 pr-4">−$200 per $1,000 over</td><td className="py-2">$250,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="card mt-6 overflow-x-auto p-6">
+          <table className="w-full text-left text-sm">
+            <caption className="pb-3 text-left font-semibold text-neutral-900">Qualifying vs not — examples</caption>
+            <thead>
+              <tr className="border-b border-neutral-200 text-neutral-500">
+                <th className="py-2 pr-4">Situation</th>
+                <th className="py-2">Qualifies?</th>
+              </tr>
+            </thead>
+            <tbody className="text-neutral-700">
+              <tr className="border-b border-neutral-100"><td className="py-2 pr-4">New Ford F-150 (US-assembled), personal use, first-lien loan from 2025</td><td className="py-2 font-semibold text-emerald-700">Yes</td></tr>
+              <tr className="border-b border-neutral-100"><td className="py-2 pr-4">New Mazda CX-5 (assembled in Japan)</td><td className="py-2 font-semibold text-red-700">No — assembly rule fails</td></tr>
+              <tr className="border-b border-neutral-100"><td className="py-2 pr-4">Used or certified pre-owned car, US-assembled</td><td className="py-2 font-semibold text-red-700">No — must be new</td></tr>
+              <tr className="border-b border-neutral-100"><td className="py-2 pr-4">Leased vehicle</td><td className="py-2 font-semibold text-red-700">No — you are not the owner</td></tr>
+              <tr><td className="py-2 pr-4">New Toyota RAV4 (built in USA, Canada and Japan)</td><td className="py-2 font-semibold text-amber-700">Depends — check your VIN</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <figure className="mt-10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/magi-phase-out-chart.svg" alt="Chart: the $10,000 car loan interest deduction phases out between $100,000 and $150,000 MAGI for single filers, and between $200,000 and $250,000 for married filing jointly, shrinking $200 per $1,000 over the threshold" width={1200} height={630} loading="lazy" className="w-full rounded-lg border border-neutral-200" />
+        <figcaption className="mt-2 text-center text-xs text-neutral-500">The MAGI phase-out: full deduction under the first line, gone at the second.</figcaption>
+      </figure>
+
       <section className="mt-10">
         <h2 className="text-2xl font-bold text-neutral-900">Frequently asked questions</h2>
         <div className="mt-5 space-y-4">
@@ -302,9 +349,15 @@ export default function GuidePage() {
           url: `${siteUrl}/is-car-loan-interest-tax-deductible`,
           image: `${siteUrl}/og-image.png`,
           author: { "@type": "Organization", name: brand, url: siteUrl },
-          publisher: { "@type": "Organization", name: brand, url: siteUrl },
+          publisher: {
+            "@type": "Organization",
+            "@id": `${siteUrl}/#organization`,
+            name: brand,
+            url: siteUrl,
+            logo: { "@type": "ImageObject", url: `${siteUrl}/icon-512.png`, width: 512, height: 512 },
+          },
           datePublished: "2026-10-02",
-          dateModified: "2026-11-02",
+          dateModified: "2026-11-27",
         }}
       />
       <JsonLd

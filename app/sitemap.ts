@@ -10,7 +10,7 @@ const LASTMOD: Record<string, string> = {
   "": "2026-11-27",
   "/vin-check": "2026-11-27",
   "/calculator": "2026-11-27",
-  "/is-car-loan-interest-tax-deductible": "2026-11-02",
+  "/is-car-loan-interest-tax-deductible": "2026-11-27",
   "/faq": "2026-11-02",
   "/models": "2026-11-27",
   "/privacy-policy": "2026-11-02",
@@ -61,15 +61,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = staticPages.map((p) => ({
     url: `${siteUrl}${p}`,
     lastModified: LASTMOD[p] ? new Date(LASTMOD[p]) : undefined,
-    changeFrequency: p === "" ? "weekly" : "monthly",
-    priority:
-      p === ""
-        ? 1
-        : p === "/privacy-policy" || p === "/contact" || p === "/terms-of-use"
-          ? 0.5
-          : p.startsWith("/blog/")
-            ? 0.9
-            : 0.8,
   }));
 
   for (const v of vehicles) {
@@ -77,8 +68,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entries.push({
         url: `${siteUrl}${modelPagePath(v, year)}`,
         lastModified: new Date(MODEL_LASTMOD),
-        changeFrequency: "monthly",
-        priority: 0.7,
       });
     }
   }

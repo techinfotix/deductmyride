@@ -67,6 +67,7 @@ export default function RootLayout({
             url: siteUrl,
             logo: `${siteUrl}/icon-512.png`,
             description: "Free tools to check whether your car loan interest qualifies for the US tax deduction.",
+            founder: { "@type": "Person", name: "Muaz Manzoor", jobTitle: "Founder, TechInfotics" },
             knowsAbout: [
               "Car loan interest tax deduction",
               "Auto loan interest deduction",

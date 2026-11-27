@@ -39,7 +39,9 @@
 - [Deduction calculator](https://deductmyride.com/calculator): loan amount/APR/term/filing status/MAGI/marginal rate → year-1 interest, capped deduction, tax saved; shareable URLs.
 - [Complete guide](https://deductmyride.com/is-car-loan-interest-tax-deductible): plain-English guide with sources.
 - [FAQ](https://deductmyride.com/faq): 22 common questions answered, including the exact questions people search for (are car loans tax deductible, can you deduct auto loan interest, can I claim car payments, is auto interest deductible in 2025).
-- [Model directory](https://deductmyride.com/models): all 60+ models grouped by make with US-assembly verdicts.
+- [Model directory](https://deductmyride.com/models): all 63 models grouped by make with US-assembly verdicts.
+- [Guides & news](https://deductmyride.com/blog): every deduction guide and IRS news post in one index.
+- [About DeductMyRide](https://deductmyride.com/about): who runs the site, how the verdicts are made, and the IRS/NHTSA sources behind them.
 - Model pages (/does-[make]-[model]-[year]-qualify): per-model verdicts for 63 popular 2025–2026 models (US assembly status, example savings, FAQs).
 
 ## Guides (blog)

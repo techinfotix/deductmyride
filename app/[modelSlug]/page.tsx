@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Checklist, { type RuleState } from "@/components/Checklist";
+import Checklist, { ExtraChecks, type RuleState } from "@/components/Checklist";
 import AdSlot from "@/components/AdSlot";
 import Disclaimer from "@/components/Disclaimer";
 import JsonLd from "@/components/JsonLd";
@@ -37,7 +37,7 @@ function verdictFor(v: Vehicle) {
     return {
       tone: "pass",
       title: "Yes — likely qualifies",
-      text: `The ${v.make} ${v.model} is finally assembled in the United States, so it clears the toughest rule. You still need the other three: it must be new, for personal use, with a loan from after 12/31/2024.`,
+      text: `The ${v.make} ${v.model} is finally assembled in the United States, so it clears the toughest rule. You still need the other three: it must be new, used more than 50% for personal use, with a loan from after 12/31/2024.`,
     };
   }
   if (v.assembly === "Mixed") {
@@ -128,7 +128,7 @@ export default async function ModelPage({
       q: `Is a ${yearNum} ${v.make} ${v.model} eligible for the car loan interest deduction?`,
       a:
         v.assembly === "USA"
-          ? `It clears the US-assembly rule: ${v.plantNote} It still must be new, for personal use, with a loan from after 12/31/2024.`
+          ? `It clears the US-assembly rule: ${v.plantNote} It still must be new, used more than 50% for personal use, with a loan from after 12/31/2024.`
           : v.assembly === "Mixed"
             ? `It depends on your specific vehicle. ${v.plantNote} Run your VIN through our free checker to see your plant country.`
             : `No. ${v.plantNote} The deduction requires final assembly in the United States.`,
@@ -145,6 +145,14 @@ export default async function ModelPage({
     {
       q: `Does a used ${yearNum} ${v.make} ${v.model} qualify?`,
       a: "No. Only new vehicles — where the original use begins with you — qualify, regardless of assembly location. This includes certified pre-owned cars, which count as used for this rule. Leases fail the same way: you are not the original owner.",
+    },
+    {
+      q: `What does my ${yearNum} ${v.make} ${v.model}'s VIN need to show?`,
+      a: `Its plant country. ${v.plantNote} The VIN's plant code is decoded against the official NHTSA database; if it shows final assembly in the United States, this rule passes — if it shows any other country, the deduction is $0 for this vehicle no matter what else passes.`,
+    },
+    {
+      q: `Does the ${yearNum} ${v.make} ${v.model} pass the weight and first-lien checks?`,
+      a: `On weight, yes: the ${v.model} is a passenger vehicle well under the 14,000-lb GVWR limit. The first-lien check depends on your loan, not the car — the loan must be secured by the vehicle itself (a standard dealer or bank auto loan is; a personal loan or home-equity loan used to buy the car is not).`,
     },
     {
       q: "How do I verify my specific vehicle?",
@@ -172,13 +180,13 @@ export default async function ModelPage({
         <h2 className="text-lg font-bold text-neutral-900">In short</h2>
         <p className="mt-2 leading-relaxed text-neutral-800">
           {v.assembly === "USA" && (
-            <>Yes — the {yearNum} {v.make} {v.model} is <strong>finally assembled in the USA</strong> ({v.plantNote}), so it clears the toughest of the 4 rules. It must still be <strong>new</strong>, for <strong>personal use</strong>, with a loan from <strong>after 12/31/2024</strong>.</>
+            <>Yes — the {yearNum} {v.make} {v.model} is <strong>finally assembled in the USA</strong> ({v.plantNote.replace(/\.$/, "")}), so it clears the toughest of the 4 rules. It must still be <strong>new</strong>, used <strong>more than 50% for personal use</strong>, with a loan from <strong>after 12/31/2024</strong>.</>
           )}
           {v.assembly === "Mixed" && (
             <>It <strong>depends on your specific vehicle</strong>: {v.plantNote} Decode your VIN below to see your plant country and get a verdict.</>
           )}
           {v.assembly === "Non-USA" && (
-            <><strong>No</strong> — the {yearNum} {v.make} {v.model} is <strong>not finally assembled in the USA</strong> ({v.plantNote}), so it fails one of the four hard rules.</>
+            <><strong>No</strong> — the {yearNum} {v.make} {v.model} is <strong>not finally assembled in the USA</strong> ({v.plantNote.replace(/\.$/, "")}), so it fails one of the four hard rules.</>
           )}
         </p>
       </section>
@@ -197,6 +205,13 @@ export default async function ModelPage({
         </p>
         <div className="mt-4">
           <Checklist rules={ruleStates} />
+        </div>
+        <h3 className="mt-6 text-lg font-bold text-neutral-900">Plus 4 more checks</h3>
+        <p className="mt-2 text-sm text-neutral-600">
+          Passing the 4 rules is not the whole test. Your loan and your income must also clear these:
+        </p>
+        <div className="mt-4">
+          <ExtraChecks />
         </div>
       </section>
 
@@ -279,6 +294,20 @@ export default async function ModelPage({
             <div key={f.q} className="card p-5">
               <h3 className="font-semibold text-neutral-900">{f.q}</h3>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">{f.a}</p>
+              {f.q.startsWith("Does a used") && (
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                  A "no" here is not always the end of the story: if you use the car for self-employed
+                  work, a business-use share may still be deductible — see the{" "}
+                  <Link href="/blog/car-loan-interest-deduction-self-employed" className="font-semibold text-emerald-700 hover:text-emerald-800">
+                    self-employed guide
+                  </Link>
+                  {" "}— and if you are weighing a used EV instead, compare it with the{" "}
+                  <Link href="/blog/car-loan-interest-deduction-vs-ev-tax-credit" className="font-semibold text-emerald-700 hover:text-emerald-800">
+                    deduction vs EV tax credit guide
+                  </Link>
+                  .
+                </p>
+              )}
             </div>
           ))}
         </div>
@@ -337,6 +366,7 @@ export default async function ModelPage({
           name: `Does a ${yearNum} ${v.make} ${v.model} qualify for the car loan interest deduction?`,
           mainEntity: {
             "@type": "Vehicle",
+            "@id": `${siteUrl}/${modelSlug}#vehicle`,
             name: `${yearNum} ${v.make} ${v.model}`,
             brand: { "@type": "Brand", name: v.make },
             manufacturer: { "@type": "Organization", name: v.make },

@@ -161,6 +161,7 @@ export default function ModelsPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
+          "@id": `${siteUrl}/models`,
           name: `Browse models | ${brand}`,
           url: `${siteUrl}/models`,
           description:
@@ -168,10 +169,10 @@ export default function ModelsPage() {
           mainEntity: {
             "@type": "ItemList",
             numberOfItems: vehicles.length * MODEL_YEARS.length,
-            itemListElement: vehicles.flatMap((v) =>
+            itemListElement: vehicles.flatMap((v, vi) =>
               MODEL_YEARS.map((year, i) => ({
                 "@type": "ListItem",
-                position: i + 1,
+                position: vi * MODEL_YEARS.length + i + 1,
                 name: `${year} ${v.make} ${v.model}`,
                 url: `${siteUrl}${modelPagePath(v, year)}`,
               })),

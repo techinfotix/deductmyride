@@ -39,7 +39,9 @@ export default function AboutPage() {
       <h2 className="mt-10 text-2xl font-bold text-neutral-900">Who runs it</h2>
       <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">
         DeductMyRide is built and maintained by TechInfotics, the small web
-        studio behind the site&apos;s design, tools and content. We are a
+        studio behind the site&apos;s design, tools and content. The site was
+        founded by Muaz Manzoor, founder of TechInfotics, and its content is
+        researched and maintained by the TechInfotics team. We are a
         software team, not a tax firm: there is no CPA on staff, and nothing
         on this site is personal tax advice. Every rule, cap and date we
         publish is checked against primary sources — the IRS and the NHTSA —

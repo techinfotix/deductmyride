@@ -18,9 +18,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     // HSTS is already sent by Vercel (max-age=63072000), so it is not
-    // duplicated here. CSP is intentionally not set: a strict CSP breaks
-    // Next.js hydration and Vercel Analytics inline scripts, and CSP is
-    // not a ranking factor.
+    // duplicated here. The CSP below is deliberately pragmatic: 'self'
+    // plus the inline scripts Next.js hydration and Vercel Analytics
+    // require — strict nonce-based CSP is not compatible with the
+    // prerendered static pages this site ships.
     return [
       {
         source: "/:path*",
@@ -34,6 +35,11 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
+          },
+          {
+            key: "Content-Security-Policy",
+            value:
+              "default-src 'self'; script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
           },
         ],
       },

@@ -197,6 +197,17 @@ export default function Home() {
           </div>
         </section>
 
+        <figure className="mt-12">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/magi-phase-out-chart.svg" alt="Chart: the $10,000 car loan interest deduction phases out between $100,000 and $150,000 MAGI for single filers, and between $200,000 and $250,000 for married filing jointly, shrinking $200 per $1,000 over the threshold" width={1200} height={630} loading="lazy" className="w-full rounded-lg border border-neutral-200" />
+          <figcaption className="mt-2 text-center text-xs text-neutral-500">The MAGI phase-out: full deduction under the first line, gone at the second.</figcaption>
+        </figure>
+        <figure className="mt-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/rules-at-a-glance.svg" alt="Diagram: the 4 rules plus 4 more checks for the car loan interest deduction — new vehicle, final assembly in the USA, personal use over 50 percent, loan after December 31 2024, first lien, under 14,000 pounds GVWR, MAGI under the phase-out, VIN on the tax return" width={1200} height={630} loading="lazy" className="w-full rounded-lg border border-neutral-200" />
+          <figcaption className="mt-2 text-center text-xs text-neutral-500">All eight checks at a glance.</figcaption>
+        </figure>
+
         {/* EXAMPLE */}
         <section className="card mt-12 p-6" aria-labelledby="example-heading">
           <h2 id="example-heading" className="text-2xl font-bold text-neutral-900">
